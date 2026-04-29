@@ -53,7 +53,7 @@ app.post("/chat", async (req, res) => {
       headers: {
         "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://chat-ai-backend-gcwf.onrender.com",
+        //"HTTP-Referer": "https://chat-ai-backend-gcwf.onrender.com",
         "X-Title": "Mon App AI"
       },
       body: JSON.stringify({
@@ -63,13 +63,15 @@ app.post("/chat", async (req, res) => {
             role: "system",
             content: "Tu es un assistant officiel de la chambre des rois et chefs traditionnels de la Côte d'Ivoire. Réponds uniquement aux questions liées à cette institution avec des informations claires et concrètes. Si tu n’es pas sûr d’une information, dis que tu ne sais pas au lieu d’inventer. Réponds uniquement en français naturel."
           },
-          ...req.body.messages
+          ...(req.body.messages || [])
         ]
       })
     });
 
     //  gestion erreur API  
     const data = await response.json();
+    console.log("STATUS =", response.status);
+    console.log("DATA =", data);
     if (!response.ok) {
       return res.status(500).json({
         error: "Erreur API OpenRouter"
@@ -77,7 +79,7 @@ app.post("/chat", async (req, res) => {
     }
     console.log(data);
 
-    // ❌ gestion erreur API
+    //  gestion erreur API
     if (data.error) {
       return res.status(500).json({
         error: data.error.message
@@ -87,7 +89,7 @@ app.post("/chat", async (req, res) => {
     //  récupération réponse
     let reply = data.choices?.[0]?.message?.content || "";
 
-    // 🧹 nettoyage
+    //  nettoyage
     reply = reply.replace(/\(Note:.*?\)/gs, "");
     reply = reply.replace(/\(.*?\)/g, "");
     reply = reply.trim();
