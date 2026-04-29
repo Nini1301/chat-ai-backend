@@ -52,11 +52,11 @@ app.post("/chat", async (req, res) => {
       headers: {
         "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://ton-app.onrender.com",
+        "HTTP-Referer": "https://chat-ai-backend-gcwf.onrender.com",
         "X-Title": "Mon App AI"
       },
       body: JSON.stringify({
-        model: "openrouter/auto",
+        model: "mistralai/mistral-7b-instruct",
         messages: [
           {
             role: "system",
