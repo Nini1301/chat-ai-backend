@@ -2,8 +2,9 @@ import express from "express";
 import cors from "cors";
 import fetch from "node-fetch";
 import dotenv from "dotenv";
-
 dotenv.config();
+
+console.log("KEY=", process.env.OPENAI_API_KEY);
 
 const app = express();
 app.use(cors());
@@ -21,7 +22,7 @@ app.post("/chat", async (req, res) => {
       mission: "La Chambre Nationale des Rois et Chefs Traditionnels a pour mission de représenter les chefs traditionnels, de préserver les coutumes et traditions, et de contribuer à la cohésion sociale et à la paix en Côte d’Ivoire."
     };
 
-    // 🧠 détection intelligente
+    //  détection intelligente
     const isPresidentQuestion =
       lastMessage.includes("président") &&
       (
