@@ -57,7 +57,7 @@ app.post("/chat", async (req, res) => {
         "X-Title": "Mon App AI"
       },
       body: JSON.stringify({
-        model: "mistralai/mistral-7b-instruct",
+        model: "openrouter/auto",
         messages: [
           {
             role: "system",
