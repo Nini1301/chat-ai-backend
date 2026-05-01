@@ -20,7 +20,7 @@ app.post("/chat", async (req, res) => {
         "Le président de la Chambre Nationale des Rois et Chefs Traditionnels de Côte d’Ivoire est Sa Majesté Amon Tanoé Paul Désiré, en fonction depuis le 2 octobre 2015.",
 
       role:
-        "La Chambre Nationale des Rois et Chefs Traditionnels représente les autorités traditionnelles ivoiriennes et joue un rôle consultatif auprès de l’État.",
+        "La Chambre Nationale des Rois et Chefs Traditionnels à pour rôle culturel de préserver les us et coutumes, valoriser les traditions ivoiriennes maintenir l’identité culturelle. \n Elle a rôle social et politique la médiation dans les conflits (communautaires, fonciers, politiques), la promotion de la paix et du vivre-ensemble et le renforcement de la cohésion sociale. \n La Chambre Nationale des Rois et Chefs Traditionnels représente les autorités traditionnelles ivoiriennes et joue un rôle consultatif auprès de l’État.",
 
       mission:
         "Elle a pour mission de préserver les coutumes et traditions, de promouvoir la cohésion sociale, de contribuer à la paix, et de participer à la gestion des conflits.",
@@ -48,6 +48,39 @@ app.post("/chat", async (req, res) => {
     // DETECTION DES INTENTIONS
     // =========================
     const contains = (words) => words.some((w) => lastMessage.includes(w));
+
+        // =========================
+    // REPONSE COMPLETE
+    // =========================
+    if (
+      contains(["tout savoir", "présentation", "informations", "parle moi", "explique"])
+    ) {
+      return res.json({
+        reply: `📌 Création : ${knowledge.creation}
+
+🏛️ Nature : ${knowledge.nature}
+
+👑 Président : ${knowledge.president}
+
+🎯 Missions : ${knowledge.mission}
+
+⚖️ Rôle : ${knowledge.role}
+
+🎯 Objectif : ${knowledge.objectif}
+
+🏢 Organisation : ${knowledge.organisation}
+
+📍 Siège : ${knowledge.siege}
+
+👥 Composition : ${knowledge.composition}`
+      });
+    }
+
+    // =========================
+    // REPONSES SIMPLES
+    // =========================
+
+  
 
     if (contains(["président", "dirige", "chef"]) && contains(["chambre"])) {
       return res.json({ reply: knowledge.president });
@@ -144,7 +177,7 @@ Informations fiables :
     }
 
     // nettoyage
-    reply = reply.replace(/\(.*?\)/g, "").trim();
+     reply = reply.replace(/\(.*?\)/g, "").trim();
 
     res.json({ reply });
 
